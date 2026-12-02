@@ -574,10 +574,6 @@
     }
 
     @media (max-width: 768px) {
-      body {
-        padding-top: 0;
-      }
-
       .navbar {
         padding: 0 5%;
       }
@@ -618,7 +614,7 @@
 
       .hero {
         min-height: auto;
-        padding: 60px 0 80px;
+        padding: 30px 0 80px;
       }
 
       .hero-content {
@@ -1774,4 +1770,705 @@
   .achievements {
     padding-bottom: 80px;
   }
+}
+/* ===== СТРЕЛОЧКИ: В САМОМ НИЗУ КАРТОЧКИ, С ОБЕИХ СТОРОН ===== */
+
+/* лицевая сторона: иконка сверху, заголовок посередине, кнопка внизу */
+.flip-front {
+  justify-content: flex-start;
+  gap: 0;
+  padding: 24px 18px 22px;          /* тот же нижний отступ, что у обратной стороны */
+}
+
+.flip-front .flip-row--icon {
+  flex: 0 0 auto;
+}
+
+.flip-front .achievement-icon {
+  margin: 0;
+}
+
+.flip-front .flip-row--title {
+  flex: 1 1 auto;                   /* занимает свободное место между иконкой и кнопкой */
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.flip-front .flip-row--btn {
+  flex: 0 0 auto;
+  margin-top: auto;                 /* прижимаем кнопку к низу */
+  justify-content: center;
+}
+
+/* обратная сторона: тот же отступ снизу, чтобы кнопка не «прыгала» при перевороте */
+.flip-back {
+  padding-bottom: 22px;
+}
+
+.flip-back .flip-row--btn {
+  margin-top: auto;
+  justify-content: center;
+}
+/* ===== ПЕРЕХОД ГЛАВНЫЙ ЭКРАН → ДОСТИЖЕНИЯ: ДУГА ВВЕРХ ===== */
+
+/* светлая секция сверху имеет форму купола: по центру выше, по краям ниже.
+   Первый слой маски рисует купол, второй закрашивает всё, что ниже него */
+.achievements {
+  -webkit-mask-image: radial-gradient(ellipse 50% 92px at 50% 100%,
+                      #000 99.7%, transparent 100%),
+                      linear-gradient(#000, #000);
+          mask-image: radial-gradient(ellipse 50% 92px at 50% 100%,
+                      #000 99.7%, transparent 100%),
+                      linear-gradient(#000, #000);
+  -webkit-mask-size: 100% 92px, 100% calc(100% - 91px);
+          mask-size: 100% 92px, 100% calc(100% - 91px);
+  -webkit-mask-position: 0 0, 0 91px;
+          mask-position: 0 0, 0 91px;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+}
+
+/* светящийся ободок теперь идёт по верхнему краю купола */
+.section-edge {
+  height: 94px;
+  border-bottom: none;
+  border-top: 2px solid #7C6BD6;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  filter: drop-shadow(0 -4px 8px rgba(124, 107, 214, 0.9))
+          drop-shadow(0 -8px 20px rgba(224, 64, 160, 0.4));
+}
+
+/* заголовок можно поднять: в центре купол начинается выше */
+.achievements-inner {
+  padding-top: 70px;
+}
+
+@media (max-width: 768px) {
+  .achievements {
+    -webkit-mask-image: radial-gradient(ellipse 50% 52px at 50% 100%,
+                        #000 99.5%, transparent 100%),
+                        linear-gradient(#000, #000);
+            mask-image: radial-gradient(ellipse 50% 52px at 50% 100%,
+                        #000 99.5%, transparent 100%),
+                        linear-gradient(#000, #000);
+    -webkit-mask-size: 100% 52px, 100% calc(100% - 51px);
+            mask-size: 100% 52px, 100% calc(100% - 51px);
+    -webkit-mask-position: 0 0, 0 51px;
+            mask-position: 0 0, 0 51px;
+  }
+
+  .section-edge {
+    height: 54px;
+  }
+
+  .achievements-inner {
+    padding-top: 50px;
+  }
+}
+/* ===== ПЕРЕХОД ДОСТИЖЕНИЯ → ТЕХНОЛОГИИ: ДУГА ВВЕРХ ===== */
+
+/* тёмная секция сверху получает форму купола: по центру выше, по краям ниже.
+   По краям сквозь прозрачную часть маски видна светлая секция 2 */
+.skills {
+  padding-top: 160px;
+  -webkit-mask-image: radial-gradient(ellipse 50% 92px at 50% 100%,
+                      #000 99.7%, transparent 100%),
+                      linear-gradient(#000, #000);
+          mask-image: radial-gradient(ellipse 50% 92px at 50% 100%,
+                      #000 99.7%, transparent 100%),
+                      linear-gradient(#000, #000);
+  -webkit-mask-size: 100% 92px, 100% calc(100% - 91px);
+          mask-size: 100% 92px, 100% calc(100% - 91px);
+  -webkit-mask-position: 0 0, 0 91px;
+          mask-position: 0 0, 0 91px;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+}
+
+/* свечение ободка направлено внутрь купола, чтобы маска его не обрезала
+   (работает для обеих секций) */
+.section-edge {
+  filter: drop-shadow(0 4px 8px rgba(124, 107, 214, 0.9))
+          drop-shadow(0 8px 20px rgba(224, 64, 160, 0.4));
+}
+
+@media (max-width: 768px) {
+  .skills {
+    padding-top: 100px;
+    -webkit-mask-image: radial-gradient(ellipse 50% 52px at 50% 100%,
+                        #000 99.5%, transparent 100%),
+                        linear-gradient(#000, #000);
+            mask-image: radial-gradient(ellipse 50% 52px at 50% 100%,
+                        #000 99.5%, transparent 100%),
+                        linear-gradient(#000, #000);
+    -webkit-mask-size: 100% 52px, 100% calc(100% - 51px);
+            mask-size: 100% 52px, 100% calc(100% - 51px);
+    -webkit-mask-position: 0 0, 0 51px;
+            mask-position: 0 0, 0 51px;
+  }
+}
+/* ===== ОДИНАКОВЫЙ ОТСТУП ОТ ДУГИ ДО ЗАГОЛОВКА В СЕКЦИЯХ 2 И 3 ===== */
+
+/* у «Достижений» заголовок стоит на 30px (margin) + 70px (padding) ниже вершины дуги.
+   Для «Технологий» ставим то же значение: 100px */
+.skills {
+  padding-top: 100px;
+  align-items: flex-start;   /* контент всегда начинается сверху, на любой высоте экрана */
+}
+
+@media (max-width: 768px) {
+  /* на мобильных у «Достижений»: 30px + 50px = 80px */
+  .skills {
+    padding-top: 80px;
+  }
+}
+
+/* ===== 4 КАРТОЧКИ В РЯД НА УЗКИХ ЭКРАНАХ (1001–1199px): ТЕКСТ НА ОБРАТНОЙ СТОРОНЕ ===== */
+@media (min-width: 1001px) and (max-width: 1199px) {
+  .flip-card {
+    height: 300px;
+  }
+
+  .flip-back .flip-row--text {
+    height: 124px;
+    flex: 0 0 124px;
+  }
+
+  .flip-back p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+/* ===== ФУТЕР / КОНТАКТЫ ===== */
+
+.footer {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  scroll-margin-top: var(--nav-h);
+  padding: 70px 0 26px;
+  color: var(--cream);
+  border-top: 1px solid rgba(185, 168, 255, 0.35);
+  background:
+    radial-gradient(ellipse 60% 70% at 12% 0%, rgba(124, 58, 237, 0.30), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 92% 30%, rgba(224, 64, 160, 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 60% at 50% 120%, rgba(34, 211, 238, 0.14), transparent 70%),
+    linear-gradient(180deg, #0A0720 0%, #05030F 100%);
+}
+
+/* светящаяся линия сверху */
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #B9A8FF, var(--nebula-cyan), #B9A8FF, transparent);
+  box-shadow: 0 0 14px rgba(185, 168, 255, 0.8);
+}
+
+.footer-decor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.footer-inner {
+  width: min(1200px, 86%);
+  margin: 0 auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 1.2fr;
+  gap: 56px;
+}
+
+/* бренд */
+.footer-text {
+  max-width: 340px;
+  margin-top: 18px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(234, 230, 255, 0.72);
+}
+
+/* заголовки колонок */
+.footer-title {
+  margin-bottom: 22px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.footer-links,
+.footer-contacts {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-links {
+  gap: 14px;
+}
+
+.footer-links a {
+  position: relative;
+  display: inline-block;
+  font-size: 15px;
+  text-decoration: none;
+  color: rgba(234, 230, 255, 0.78);
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.footer-links a:hover {
+  color: var(--gold);
+  transform: translateX(4px);
+}
+
+/* контакты */
+.footer-contacts {
+  gap: 16px;
+}
+
+.footer-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--cream);
+  font-size: 15px;
+}
+
+.footer-icon {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  color: var(--gold);
+  background: rgba(124, 107, 214, 0.15);
+  border: 1px solid rgba(185, 168, 255, 0.35);
+  transition: background 0.3s ease, color 0.3s ease,
+              box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.footer-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.footer-contact-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.3;
+  transition: color 0.25s ease;
+}
+
+.footer-contact-text small {
+  font-size: 12px;
+  color: rgba(234, 230, 255, 0.55);
+}
+
+.footer-contact:hover .footer-icon,
+.footer-contact:focus-visible .footer-icon {
+  color: #ffffff;
+  border-color: rgba(214, 204, 255, 0.9);
+  background: linear-gradient(135deg, #9B8CF0 0%, #7C6BD6 50%, #5B3FD0 100%);
+  box-shadow: 0 0 20px rgba(167, 120, 255, 0.8),
+              0 0 36px rgba(224, 64, 160, 0.35);
+  transition: background 0.3s ease, color 0.3s ease,
+              box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.footer-contact:hover .footer-contact-text,
+.footer-contact:focus-visible .footer-contact-text {
+  color: #ffffff;
+}
+
+/* нижняя полоса */
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 56px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(185, 168, 255, 0.2);
+  font-size: 14px;
+  color: rgba(234, 230, 255, 0.55);
+}
+
+.footer-top {
+  text-decoration: none;
+  color: var(--gold);
+  transition: color 0.25s ease;
+}
+
+.footer-top:hover {
+  color: #ffffff;
+}
+
+/* планшеты */
+@media (max-width: 1000px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* телефоны */
+@media (max-width: 768px) {
+  .footer {
+    padding: 56px 0 22px;
+  }
+
+  .footer-inner {
+    width: 88%;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 40px;
+  }
+}
+/* ===== ФУТЕР: РОВНЫЕ КОЛОНКИ ===== */
+
+.footer-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));  /* три колонки одинаковой ширины */
+  gap: 56px;
+  align-items: start;                                /* все колонки начинаются с одной линии */
+}
+
+/* первая строка каждой колонки одной высоты: логотип и заголовки на одном уровне */
+.footer-brand .nav-logo,
+.footer-title {
+  height: 44px;
+  margin: 0 0 22px;
+  display: flex;
+  align-items: center;
+}
+
+/* описание под логотипом начинается там же, где списки в других колонках */
+.footer-text {
+  margin-top: 0;
+}
+
+/* строки «Разделов» той же высоты и с тем же шагом, что строки контактов */
+.footer-links,
+.footer-contacts {
+  gap: 16px;
+}
+
+.footer-links li {
+  height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+/* планшеты: бренд сверху на всю ширину, две колонки под ним */
+@media (max-width: 1000px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* телефоны: одна колонка */
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+}
+/* ===== ПОЯВЛЕНИЕ ПРИ ПРОКРУТКЕ ===== */
+
+/* прячем только если JS работает: без него сайт остаётся полностью видимым */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0s);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* у карточек навыков своя transition (hover), поэтому объединяем */
+.js .skill-card.reveal {
+  transition:
+    opacity 0.8s ease var(--delay, 0s),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0s),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+/* шкалы навыков заполняются только когда карточка появилась */
+.js .skill-fill {
+  animation-play-state: paused;
+  animation-delay: 0.3s;
+}
+
+.js .skill-card.is-visible .skill-fill {
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+/* ===== ССЫЛКИ «РАЗДЕЛЫ»: БЕЗ СДВИГА ===== */
+
+.footer-links a,
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  transform: none;
+}
+
+.footer-links a {
+  transition: color 0.25s ease;
+}
+/* ===== ПРЕЛОАДЕР ===== */
+
+body.is-loading {
+  overflow: hidden;
+}
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 50% at 18% 12%, rgba(124, 58, 237, 0.38), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 85% 30%, rgba(224, 64, 160, 0.22), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 55% 105%, rgba(34, 211, 238, 0.2), transparent 70%),
+    linear-gradient(180deg, #0A0720 0%, #120B35 55%, #05030F 100%);
+  transition: opacity 0.7s ease, visibility 0.7s ease, transform 0.7s ease;
+}
+
+/* ===== УХОД ПРЕЛОАДЕРА: СТРАНИЦА ПРОЯВЛЯЕТСЯ ИЗ ТУМАНА ЗВЁЗД ===== */
+
+/* прелоадер плавно тает, пока под ним проявляется страница */
+.preloader.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease 0.35s;
+}
+
+/* логотип, имя и полоса быстро растворяются */
+.preloader-center {
+  transition: opacity 0.5s ease, transform 0.6s ease, filter 0.6s ease;
+}
+
+.preloader.is-leaving .preloader-center {
+  opacity: 0;
+  transform: scale(0.85);
+  filter: blur(8px);
+}
+
+/* светящийся туман */
+.star-fog {
+  position: fixed;
+  inset: -20%;
+  z-index: 10001;
+  pointer-events: none;
+  opacity: 0;
+  filter: blur(40px);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(185, 168, 255, 0.6), transparent 45%),
+    radial-gradient(circle at 30% 40%, rgba(224, 64, 160, 0.38), transparent 40%),
+    radial-gradient(circle at 70% 60%, rgba(34, 211, 238, 0.32), transparent 40%);
+}
+
+.star-fog.is-active {
+  animation: fog-bloom 1.9s ease-out forwards;
+}
+
+@keyframes fog-bloom {
+  0%   { opacity: 0; transform: scale(0.6); }
+  25%  { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+
+/* звёздная пыль */
+.star-dust {
+  position: fixed;
+  inset: 0;
+  z-index: 10002;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.dust-star {
+  position: absolute;
+  left: 0;
+  top: 0;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(185, 168, 255, 0.95),
+               0 0 14px rgba(34, 211, 238, 0.7);
+  will-change: transform, opacity;
+}
+
+/* страница выходит из размытия и яркой дымки */
+body.is-revealing .navbar,
+body.is-revealing main,
+body.is-revealing .footer {
+  animation: page-from-fog 1.5s ease-out 0.35s both;
+}
+
+@keyframes page-from-fog {
+  from {
+    opacity: 0;
+    filter: blur(16px) brightness(1.8) saturate(1.3);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0) brightness(1) saturate(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-fog,
+  .star-dust { display: none; }
+
+  body.is-revealing .navbar,
+  body.is-revealing main,
+  body.is-revealing .footer { animation: none; }
+}
+
+.preloader-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.preloader-center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 0 20px;
+}
+
+/* логотип: линии «рисуются», потом он мягко пульсирует */
+.preloader-logo {
+  width: 96px;
+  height: 96px;
+  filter: drop-shadow(0 0 10px rgba(137, 105, 240, 0.9))
+          drop-shadow(0 0 26px rgba(91, 63, 208, 0.6));
+  animation: pre-pulse 2.2s ease-in-out 1.6s infinite;
+}
+
+.preloader-logo path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: pre-draw 1.6s cubic-bezier(0.4, 0.1, 0.2, 1) forwards;
+}
+
+.preloader-logo path:nth-of-type(2) {
+  animation-delay: 0.25s;
+}
+
+@keyframes pre-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes pre-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.08); }
+}
+
+.preloader-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--cream);
+  opacity: 0;
+  animation: pre-fade 0.8s ease 0.6s forwards;
+}
+
+.preloader-name span {
+  color: var(--gold);
+}
+
+@keyframes pre-fade {
+  to { opacity: 1; }
+}
+
+/* полоса загрузки */
+.preloader-bar {
+  width: min(240px, 60vw);
+  height: 6px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgba(185, 168, 255, 0.18);
+}
+
+.preloader-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7C6BD6, var(--nebula-cyan), var(--nebula-pink));
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.6);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.preloader-percent {
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 768px) {
+  .preloader-logo { width: 80px; height: 80px; }
+  .preloader-name { font-size: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-logo,
+  .preloader-logo path,
+  .preloader-name {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  .preloader { transition-duration: 0.01ms; }
 }

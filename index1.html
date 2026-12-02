@@ -13,8 +13,52 @@
   <link rel="stylesheet" href="index1.css">
 </head>
 
-<body>
+<body class="is-loading">
 
+  <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Загрузка страницы">
+    <div class="preloader-stars" aria-hidden="true">
+      <span class="star star-one">✦</span>
+      <span class="star star-two">✧</span>
+      <span class="star star-four">✦</span>
+      <span class="star star-six">✧</span>
+      <span class="dot dot-one"></span>
+      <span class="dot dot-three"></span>
+    </div>
+
+    <div class="preloader-center">
+      <svg class="preloader-logo" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="logoGradientPre" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#B9A8FF" />
+            <stop offset="50%" stop-color="#8969F0" />
+            <stop offset="100%" stop-color="#5B3FD0" />
+          </linearGradient>
+        </defs>
+        <path pathLength="100"
+              d="M34 7 L13 18 L13 22 L33 33 L33 37 L12 26 L12 17 L34 6"
+              fill="none" stroke="url(#logoGradientPre)" stroke-width="6"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <path pathLength="100"
+              d="M14 41 L35 30 L35 26 L15 15 L15 11 L36 22 L36 31 L14 42"
+              fill="none" stroke="url(#logoGradientPre)" stroke-width="6"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+
+      <div class="preloader-name">Anna<span>.</span>dev</div>
+
+      <div class="preloader-bar" aria-hidden="true">
+        <div class="preloader-fill" id="preloaderFill"></div>
+      </div>
+      <div class="preloader-percent" id="preloaderPercent">0%</div>
+    </div>
+  </div>
+
+  <noscript>
+    <style>
+      .preloader { display: none !important; }
+      body.is-loading { overflow: auto !important; }
+    </style>
+  </noscript>
 
   <!-- Декоративный фон -->
   <div class="background" aria-hidden="true">
@@ -107,7 +151,7 @@
         <a href="#home">Главная</a>
         <a href="#achievements-title">Обо мне</a>
         <a href="#skills-title">Технологии</a>
-        <a href="javascript:void(0)">Контакты</a>
+        <a href="#contacts">Контакты</a>
       </div>
 
     </nav>
@@ -428,11 +472,8 @@
       <div class="skills-inner">
 
         <div class="skills-header" id="skills-title">
-          <h2 class="section-title">Технологии, которые я изучаю</h2>
-          <p class="section-text">
-            Инструменты, с которыми я работаю на учебных проектах
-  и продолжаю осваивать глубже
-          </p>
+          <h2 class="section-title">Технологии, <br> которые я изучаю</h2>
+          
         </div>
 
         <div class="skills-grid">
@@ -557,8 +598,242 @@
     </section>
   </main>
 
+<!-- Футер / Контакты -->
+<footer class="footer" id="contacts">
+  <div class="footer-decor" aria-hidden="true">
+    <div class="circle circle-one"></div>
+    <div class="circle circle-three"></div>
+    <div class="circle circle-five"></div>
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+    <span class="star star-one">✦</span>
+    <span class="star star-four">✦</span>
+    <span class="star star-six">✧</span>
+    <span class="dot dot-one"></span>
+    <span class="dot dot-three"></span>
+  </div>
+
+  <div class="footer-inner">
+    <div class="footer-grid">
+
+      <!-- Бренд -->
+      <div class="footer-brand">
+        <a href="#home" class="nav-logo" aria-label="Anna.dev">
+          <svg class="nav-logo-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="logoGradientFooter" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#B9A8FF" />
+                <stop offset="50%" stop-color="#8969F0" />
+                <stop offset="100%" stop-color="#5B3FD0" />
+              </linearGradient>
+            </defs>
+            <path d="M34 7 L13 18 L13 22 L33 33 L33 37 L12 26 L12 17 L34 6"
+                  fill="none" stroke="url(#logoGradientFooter)" stroke-width="6"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 41 L35 30 L35 26 L15 15 L15 11 L36 22 L36 31 L14 42"
+                  fill="none" stroke="url(#logoGradientFooter)" stroke-width="6"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="nav-logo-text">Anna<span>.</span>dev</span>
+        </a>
+        <p class="footer-text">
+          Начинающий web-developer <br>
+          Верстаю адаптивные сайты и открыта к первым проектам
+        </p>
+      </div>
+
+      <!-- Навигация -->
+      <nav class="footer-col" aria-label="Навигация в футере">
+        <h3 class="footer-title">Разделы</h3>
+        <ul class="footer-links">
+          <li><a href="#home">Главная</a></li>
+          <li><a href="#achievements-title">Обо мне</a></li>
+          <li><a href="#skills-title">Технологии</a></li>
+        </ul>
+      </nav>
+
+      <!-- Контакты -->
+      <div class="footer-col">
+        <h3 class="footer-title">Контакты</h3>
+        <ul class="footer-contacts">
+          <li>
+            <a href="mailto:email@example.com" class="footer-contact">
+              <span class="footer-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <polyline points="22 6 12 13 2 6"/>
+                </svg>
+              </span>
+              <span class="footer-contact-text">
+                <small>Почта</small>
+                anna200703anna@gmail.com
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://t.me/nytayy" class="footer-contact" target="_blank" rel="noopener">
+              <span class="footer-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"/>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+              </span>
+              <span class="footer-contact-text">
+                <small>Telegram</small>
+                @nytayy
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/anna200703yab-cloud" class="footer-contact" target="_blank" rel="noopener">
+              <span class="footer-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                </svg>
+              </span>
+              <span class="footer-contact-text">
+                <small>GitHub</small>
+                anna200703yab-cloud
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Anna.dev. Все права защищены</p>
+      <a href="#home" class="footer-top">Наверх ↑</a>
+    </div>
+  </div>
+</footer>
   <!-- Мобильное меню -->
   <script>
+    /* ===== 0. ПРЕЛОАДЕР ===== */
+(function () {
+  const preloader = document.getElementById("preloader");
+  const fill = document.getElementById("preloaderFill");
+  const percent = document.getElementById("preloaderPercent");
+  if (!preloader) return;
+
+  const MIN_TIME = 1200;   // минимум показываем, мс
+  const MAX_TIME = 7000;   // страховка: убираем в любом случае, мс
+  const startTime = performance.now();
+
+  let target = 0.9;        // пока грузимся, доходим только до 90%
+  let current = 0;
+  let loaded = false;
+  let finished = false;
+
+  function render() {
+    fill.style.transform = "scaleX(" + current + ")";
+    percent.textContent = Math.round(current * 100) + "%";
+  }
+
+    function burstStars() {
+    const dust = document.createElement("div");
+    dust.className = "star-dust";
+    document.body.appendChild(dust);
+
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const cx = w / 2;
+    const cy = h / 2;
+    const maxDist = Math.hypot(w, h) * 0.6;
+    const symbols = ["✦", "✧", "✶", "·", "•"];
+    const colors = ["#ffffff", "#B9A8FF", "#22D3EE", "#E040A0"];
+    const rand = (min, max) => Math.random() * (max - min) + min;
+    const count = w < 768 ? 60 : 110;
+
+    for (let i = 0; i < count; i++) {
+      const s = document.createElement("span");
+      s.className = "dust-star";
+      s.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      s.style.fontSize = rand(8, 22) + "px";
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      dust.appendChild(s);
+
+      const a = rand(0, Math.PI * 2);
+      const d = rand(0.15, 1) * maxDist;
+      const x0 = cx + Math.cos(a) * rand(0, 40);
+      const y0 = cy + Math.sin(a) * rand(0, 40);
+      const x1 = cx + Math.cos(a) * d;
+      const y1 = cy + Math.sin(a) * d;
+
+      s.animate(
+        [
+          { transform: `translate(${x0}px, ${y0}px) scale(0.2) rotate(0deg)`, opacity: 0 },
+          { opacity: 1, offset: 0.25 },
+          { transform: `translate(${x1}px, ${y1}px) scale(1.1) rotate(${rand(-200, 200)}deg)`, opacity: 0 }
+        ],
+        {
+          duration: rand(1100, 1900),
+          delay: rand(0, 350),
+          easing: "cubic-bezier(.2,.6,.3,1)",
+          fill: "both"
+        }
+      );
+    }
+
+    setTimeout(function () { dust.remove(); }, 2400);
+  }
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+
+    document.body.classList.remove("is-loading");
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      preloader.classList.add("is-leaving");
+      setTimeout(function () { preloader.remove(); }, 400);
+      return;
+    }
+
+    document.body.classList.add("is-revealing");
+    preloader.classList.add("is-leaving");
+
+    const fog = document.createElement("div");
+    fog.className = "star-fog is-active";
+    document.body.appendChild(fog);
+
+    burstStars();
+
+    setTimeout(function () { fog.remove(); }, 2000);
+    setTimeout(function () { preloader.remove(); }, 1500);
+    // класс с filter снимаем, чтобы он не оставался на страницепосле анимации
+    setTimeout(function () { document.body.classList.remove("is-revealing"); }, 2200);
+  }
+
+  function tick() {
+    const elapsed = performance.now() - startTime;
+
+    // плавно подтягиваем значение к цели
+    current += (target - current) * 0.06;
+    if (target - current < 0.002) current = target;
+    render();
+
+    if (loaded && elapsed >= MIN_TIME) target = 1;
+
+    if (current >= 1) {
+      setTimeout(finish, 250);   // даём увидеть «100%»
+      return;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function onLoaded() { loaded = true; }
+
+  if (document.readyState === "complete") {
+    onLoaded();
+  } else {
+    window.addEventListener("load", onLoaded);
+  }
+
+  setTimeout(function () { loaded = true; }, MAX_TIME);
+  requestAnimationFrame(tick);
+})();
  /* ===== 1. МОБИЛЬНОЕ МЕНЮ ===== */
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
@@ -768,6 +1043,44 @@ navLinks.querySelectorAll("a").forEach(function (link) {
       }
     });
   });
+})();
+/* ===== 6. БЕГУЩАЯ СТРОКА: ПЛАВНАЯ ОСТАНОВКА ПРИ НАВЕДЕНИИ ===== */
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const marquee = document.querySelector(".tech-marquee");
+  const track = marquee && marquee.querySelector(".tech-track");
+  if (!track || !track.getAnimations) return;
+
+  const anim = track.getAnimations()[0];
+  if (!anim) return;
+
+  const EASE = 0.06;   // меньше = плавнее и дольше (0.03–0.12)
+  let target = 1;      // 1 = полная скорость, 0 = стоп
+  let current = 1;
+  let rafId = null;
+
+  function tick() {
+    current += (target - current) * EASE;
+
+    if (Math.abs(target - current) < 0.002) {
+      current = target;
+      anim.playbackRate = current;
+      rafId = null;
+      return;
+    }
+
+    anim.playbackRate = current;
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function setSpeed(value) {
+    target = value;
+    if (rafId === null) rafId = requestAnimationFrame(tick);
+  }
+
+  marquee.addEventListener("mouseenter", function () { setSpeed(0); });
+  marquee.addEventListener("mouseleave", function () { setSpeed(1); });
 })();
   </script>
 
