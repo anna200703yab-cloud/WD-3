@@ -2472,3 +2472,51 @@ body.is-revealing .footer {
   }
   .preloader { transition-duration: 0.01ms; }
 }
+
+/* ===== ПОЛОГАЯ ДУГА МЕЖДУ СЕКЦИЯМИ ===== */
+:root {
+  --arc: 40px;            /* высота дуги: меньше = площе (было 92px) */
+}
+
+/* секция 2: купол сверху */
+.achievements {
+  padding-bottom: calc(var(--arc) + 18px);
+  -webkit-mask-image: radial-gradient(ellipse 50% var(--arc) at 50% 100%,
+                      #000 99.7%, transparent 100%),
+                      linear-gradient(#000, #000);
+          mask-image: radial-gradient(ellipse 50% var(--arc) at 50% 100%,
+                      #000 99.7%, transparent 100%),
+                      linear-gradient(#000, #000);
+  -webkit-mask-size: 100% var(--arc), 100% calc(100% - var(--arc) + 1px);
+          mask-size: 100% var(--arc), 100% calc(100% - var(--arc) + 1px);
+  -webkit-mask-position: 0 0, 0 calc(var(--arc) - 1px);
+          mask-position: 0 0, 0 calc(var(--arc) - 1px);
+}
+
+/* секция 3: купол сверху */
+.skills {
+  margin-top: calc(var(--arc) * -1);
+  -webkit-mask-image: radial-gradient(ellipse 50% var(--arc) at 50% 100%,
+                      #000 99.7%, transparent 100%),
+                      linear-gradient(#000, #000);
+          mask-image: radial-gradient(ellipse 50% var(--arc) at 50% 100%,
+                      #000 99.7%, transparent 100%),
+                      linear-gradient(#000, #000);
+  -webkit-mask-size: 100% var(--arc), 100% calc(100% - var(--arc) + 1px);
+          mask-size: 100% var(--arc), 100% calc(100% - var(--arc) + 1px);
+  -webkit-mask-position: 0 0, 0 calc(var(--arc) - 1px);
+          mask-position: 0 0, 0 calc(var(--arc) - 1px);
+}
+
+/* светящийся ободок */
+.section-edge {
+  height: calc(var(--arc) + 2px);
+}
+
+@media (max-width: 768px) {
+  :root { --arc: 22px; }
+
+  .achievements { padding-bottom: 60px; }
+  .skills { padding-top: 80px; }
+}
+
