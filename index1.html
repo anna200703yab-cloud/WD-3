@@ -151,7 +151,7 @@
         <a href="#home">Главная</a>
         <a href="#achievements-title">Обо мне</a>
         <a href="#skills-title">Технологии</a>
-        <a href="#feedback">Написать мне</a>
+        <a href="#feedback-title">Написать мне</a>
         <a href="#contacts">Контакты</a>
       </div>
 
@@ -600,9 +600,39 @@
 
     <!-- Секция 4: Обратная связь -->
     <section class="feedback" id="feedback">
-      <div class="feedback-inner">
+  <div class="section-edge" aria-hidden="true"></div>
+  <div class="edge-glow" aria-hidden="true"></div>
+<span class="edge-comet" id="edgeComet" aria-hidden="true">✦</span>
 
-        <div class="feedback-header">
+  <div class="feedback-decor" aria-hidden="true">
+    <div class="circle circle-one"></div>
+    <div class="circle circle-three"></div>
+    <div class="circle circle-four"></div>
+    <div class="circle circle-five"></div>
+    <div class="circle circle-six"></div>
+    <div class="circle circle-eight"></div>
+
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+
+    <div class="feedback-planet"></div>
+    <div class="feedback-moon"></div>
+
+    <span class="star star-one">✦</span>
+    <span class="star star-two">✧</span>
+    <span class="star star-three">✦</span>
+    <span class="star star-four">✦</span>
+    <span class="star star-five">✧</span>
+    <span class="star star-six">✦</span>
+    <span class="star star-eight">✦</span>
+    <span class="dot dot-one"></span>
+    <span class="dot dot-two"></span>
+    <span class="dot dot-three"></span>
+  </div>
+
+  <div class="feedback-inner">
+
+        <div class="feedback-header" id="feedback-title">
           <h2 class="section-title">Обратная связь</h2>
           <p class="feedback-lead">
             Есть идея, вопрос или небольшой проект? Напишите мне – отвечу как можно скорее
@@ -1205,6 +1235,38 @@ navLinks.querySelectorAll("a").forEach(function (link) {
       submitBtn.textContent = originalText;
     }
   });
+})();
+/* ===== 8. ЗВЁЗДОЧКА, БЕГУЩАЯ ПО ДУГЕ ПЕРЕД «ОБРАТНОЙ СВЯЗЬЮ» ===== */
+(function () {
+  const comet = document.getElementById("edgeComet");
+  const section = document.getElementById("feedback");
+  if (!comet || !section) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const PERIOD = 7000;   // время одного пролёта, мс
+  let t0 = null;
+
+  function frame(ts) {
+    if (t0 === null) t0 = ts;
+
+    if (!document.hidden) {
+      const w = section.clientWidth;
+      const arc = parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue("--arc")
+      ) || 40;
+
+      const a = Math.PI * (((ts - t0) % PERIOD) / PERIOD);   // 0 → π
+      const x = w / 2 - Math.cos(a) * (w / 2);               // слева направо
+      const y = arc - Math.sin(a) * arc;                     // по контуру эллипса
+
+      comet.style.transform =
+        "translate(" + x + "px, " + y + "px) translate(-50%, -50%) rotate(" + (a * 120) + "deg)";
+      comet.style.opacity = Math.min(1, Math.sin(a) * 3);    // плавно появляется и исчезает у краёв
+    }
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
 })();
   </script>
 
