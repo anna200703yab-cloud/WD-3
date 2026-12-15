@@ -151,6 +151,7 @@
         <a href="#home">Главная</a>
         <a href="#achievements-title">Обо мне</a>
         <a href="#skills-title">Технологии</a>
+        <a href="#feedback">Написать мне</a>
         <a href="#contacts">Контакты</a>
       </div>
 
@@ -175,7 +176,7 @@
           </p>
 
           <div class="hero-buttons">
-            <a href="mailto:email@example.com" class="btn">
+            <a href="#feedback" class="btn">
               Обсудить проект ↗
             </a>
 
@@ -596,6 +597,55 @@
         </div>
       </div>
     </section>
+
+    <!-- Секция 4: Обратная связь -->
+    <section class="feedback" id="feedback">
+      <div class="feedback-inner">
+
+        <div class="feedback-header">
+          <h2 class="section-title">Обратная связь</h2>
+          <p class="feedback-lead">
+            Есть идея, вопрос или небольшой проект? Напишите мне – отвечу как можно скорее
+          </p>
+        </div>
+
+        <!-- Отправка в Forminit. Названия полей (name) должны начинаться с fi- -->
+        <form
+          class="feedback-form"
+          id="feedbackForm"
+          action="https://forminit.com/f/6x7extmyvb3"
+          method="POST"
+          novalidate
+        >
+          <div class="form-row">
+            <div class="form-field">
+              <label for="fbName">Имя</label>
+              <input type="text" id="fbName" name="fi-sender-fullName" placeholder="Как к вам обращаться" required minlength="2" autocomplete="name">
+              <span class="form-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="fbEmail">Email</label>
+              <input type="email" id="fbEmail" name="fi-sender-email" placeholder="you@example.com" required autocomplete="email">
+              <span class="form-error" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="fbMessage">Сообщение</label>
+            <textarea id="fbMessage" name="fi-text-message" rows="5" placeholder="Расскажите, чем могу помочь" required minlength="10"></textarea>
+            <span class="form-error" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="btn feedback-submit" id="feedbackSubmit">
+            Отправить сообщение ↗
+          </button>
+
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+
+      </div>
+    </section>
   </main>
 
 <!-- Футер / Контакты -->
@@ -649,6 +699,7 @@
           <li><a href="#home">Главная</a></li>
           <li><a href="#achievements-title">Обо мне</a></li>
           <li><a href="#skills-title">Технологии</a></li>
+          <li><a href="#feedback">Написать мне</a></li>
         </ul>
       </nav>
 
@@ -657,7 +708,7 @@
         <h3 class="footer-title">Контакты</h3>
         <ul class="footer-contacts">
           <li>
-            <a href="mailto:email@example.com" class="footer-contact">
+            <a href="mailto:anna200703anna@gmail.com" class="footer-contact">
               <span class="footer-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="2" y="4" width="20" height="16" rx="2"/>
@@ -707,7 +758,7 @@
     </div>
   </div>
 </footer>
-  <!-- Мобильное меню -->
+  <!-- Скрипты -->
   <script>
     /* ===== 0. ПРЕЛОАДЕР ===== */
 (function () {
@@ -1081,6 +1132,79 @@ navLinks.querySelectorAll("a").forEach(function (link) {
 
   marquee.addEventListener("mouseenter", function () { setSpeed(0); });
   marquee.addEventListener("mouseleave", function () { setSpeed(1); });
+})();
+
+/* ===== 7. ФОРМА ОБРАТНОЙ СВЯЗИ (Forminit) ===== */
+(function () {
+  const form = document.getElementById("feedbackForm");
+  if (!form) return;
+
+  const status = document.getElementById("formStatus");
+  const submitBtn = document.getElementById("feedbackSubmit");
+
+  // тексты ошибок для каждого поля (ключ – атрибут name)
+  const messages = {
+    "fi-sender-fullName": "Введите имя (минимум 2 символа)",
+    "fi-sender-email": "Введите корректный email",
+    "fi-text-message": "Сообщение слишком короткое (минимум 10 символов)"
+  };
+
+  function validateField(input) {
+    const field = input.closest(".form-field");
+    const error = field.querySelector(".form-error");
+    const valid = input.checkValidity() && input.value.trim() !== "";
+
+    field.classList.toggle("has-error", !valid);
+    error.textContent = valid ? "" : messages[input.name];
+    return valid;
+  }
+
+  // поля, которые проверяем перед отправкой
+  const fields = form.querySelectorAll("#fbName, #fbEmail, #fbMessage");
+
+  fields.forEach(function (input) {
+    input.addEventListener("blur", function () { validateField(input); });
+    input.addEventListener("input", function () {
+      if (input.closest(".form-field").classList.contains("has-error")) validateField(input);
+    });
+  });
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    status.textContent = "";
+    status.className = "form-status";
+
+    let allValid = true;
+    fields.forEach(function (input) {
+      if (!validateField(input)) allValid = false;
+    });
+    if (!allValid) return;
+
+    submitBtn.disabled = true;
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = "Отправка…";
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { "Accept": "application/json" }
+      });
+
+      if (!response.ok) throw new Error("HTTP " + response.status);
+
+      status.textContent = "Спасибо! Сообщение отправлено ✦";
+      status.classList.add("is-success");
+      form.reset();
+    } catch (err) {
+      console.error("Ошибка отправки формы:", err);
+      status.textContent = "Не удалось отправить. Попробуйте позже или напишите на почту";
+      status.classList.add("is-error");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+  });
 })();
   </script>
 
