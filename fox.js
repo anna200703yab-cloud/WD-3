@@ -33,7 +33,7 @@
   ].join(",");
   const BOX_SEL = [
     ".hero-buttons .btn", ".photo-frame", ".flip-card", ".skill-card",
-    ".tech-marquee", ".feedback-form", ".footer-contact", ".footer-brand .nav-logo"
+    ".tech-marquee", ".works-viewport", ".works-controls", ".feedback-form", ".footer-contact", ".footer-brand .nav-logo"
   ].join(",");
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -10,7 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
+  <link rel="stylesheet" href="bootstrap-custom.min.css">
   <link rel="stylesheet" href="index1.css">
+  <link rel="stylesheet" href="works.css">
 </head>
 <body class="is-loading">
 
@@ -98,7 +100,7 @@
   <div class="shooting-layer" id="shootingLayer" aria-hidden="true"></div>
 
   <!-- Закрепленная навигация -->
-  <header class="navbar">
+  <header class="navbar is-fixed">
     <nav class="nav-container" aria-label="Главная навигация">
 
       <!-- Логотип -->
@@ -150,6 +152,7 @@
         <a href="#home">Главная</a>
         <a href="#achievements-title">Обо мне</a>
         <a href="#skills-title">Технологии</a>
+        <a href="#works-title">Работы</a>
         <a href="#feedback-title">Написать мне</a>
         <a href="#contacts">Контакты</a>
       </div>
@@ -597,6 +600,218 @@
       </div>
     </section>
 
+    <!-- Секция 5: Мои выполненные работы -->
+    <section class="works" id="works">
+      <div class="section-edge" aria-hidden="true"></div>
+
+      <!-- Тёмные круги и звёзды, как во второй секции -->
+      <div class="achievements-decor" aria-hidden="true">
+        <div class="circle circle-one"></div>
+        <div class="circle circle-three"></div>
+        <div class="circle circle-four"></div>
+        <div class="circle circle-six"></div>
+        <div class="circle circle-eight"></div>
+
+        <span class="star star-one">✦</span>
+        <span class="star star-two">✧</span>
+        <span class="star star-four">✦</span>
+        <span class="star star-six">✦</span>
+        <span class="star star-eight">✦</span>
+      </div>
+
+      <div class="works-inner">
+
+        <div class="works-header" id="works-title">
+          <h2 class="section-title">Мои работы</h2>
+        </div>
+
+        <div class="works-carousel" id="worksCarousel" tabindex="0"
+             role="region" aria-roledescription="карусель" aria-label="Выполненные лабораторные работы">
+
+          <div class="works-viewport">
+            <div class="works-track">
+
+          <article class="work-slide" data-work="0" aria-roledescription="slide" aria-label="Лаб. 1: HTML">
+            <div class="work-visual" aria-hidden="true">
+              <span class="work-star work-star--a">✦</span><span class="work-star work-star--b">✧</span><span class="work-star work-star--c">✦</span>
+              <span class="work-num">01</span>
+              <span class="work-lab">Лабораторная работа</span>
+            </div>
+            <div class="work-body">
+              <h3>HTML</h3>
+              <p>Страница из основных тегов HTML: заголовки, списки, выделение текста и картинки. «Обязанности котика по дому» – шуточный список с фото питомца. Вторая страница – информационный сайт о городе Браслав: история, достопримечательности, символы и озёра.</p>
+              <ul class="work-tags"><li>HTML</li><li>Списки</li><li>Изображения</li></ul>
+              <div class="work-actions">
+                <a class="btn" href="https://anna200703yab-cloud.github.io/WD-1/" target="_blank" rel="noopener">Котик ↗</a>
+                <a class="btn" href="https://anna200703yab-cloud.github.io/WD-1/index1" target="_blank" rel="noopener">Город Браслав ↗</a>
+                <button class="btn work-more" type="button" data-bs-toggle="modal" data-bs-target="#workModal">Подробнее</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-slide" data-work="1" aria-roledescription="slide" aria-label="Лаб. 2–3: Таблицы и DIV">
+            <div class="work-visual" aria-hidden="true">
+              <span class="work-star work-star--a">✦</span><span class="work-star work-star--b">✧</span><span class="work-star work-star--c">✦</span>
+              <span class="work-num">02–03</span>
+              <span class="work-lab">Лабораторная работа</span>
+            </div>
+            <div class="work-body">
+              <h3>Таблицы и DIV</h3>
+              <p>Таблица сравнения Lamborghini, Voyah и Jaguar по десяти характеристикам с тегами table, thead, tbody, tfoot, caption, details и mark. Индивидуальное задание – страница в стиле Ferrari с навигацией, сравнением моделей и галереей.</p>
+              <ul class="work-tags"><li>table</li><li>details</li><li>mark</li><li>Блочная вёрстка</li></ul>
+              <div class="work-actions">
+                <a class="btn" href="https://anna200703yab-cloud.github.io/WD-2/" target="_blank" rel="noopener">Сравнение авто ↗</a>
+                <a class="btn" href="https://anna200703yab-cloud.github.io/WD-2/index1" target="_blank" rel="noopener">Ferrari ↗</a>
+                <button class="btn work-more" type="button" data-bs-toggle="modal" data-bs-target="#workModal">Подробнее</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-slide" data-work="2" aria-roledescription="slide" aria-label="Лаб. 4: Селекторы CSS">
+            <div class="work-visual" aria-hidden="true">
+              <span class="work-star work-star--a">✦</span><span class="work-star work-star--b">✧</span><span class="work-star work-star--c">✦</span>
+              <span class="work-num">04</span>
+              <span class="work-lab">Лабораторная работа</span>
+            </div>
+            <div class="work-body">
+              <h3>Селекторы CSS</h3>
+              <p>Раскраска страницы только через селекторы, без стилей прямо в тегах: универсальные, по тегу, классу и id, атрибутные, псевдоклассы и псевдоэлементы, потомки и соседи.</p>
+              <ul class="work-tags"><li>CSS</li><li>Селекторы</li><li>Псевдоклассы</li></ul>
+              <div class="work-actions">
+                <a class="btn" href="https://anna200703yab-cloud.github.io/WD-3/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+                <button class="btn work-more" type="button" data-bs-toggle="modal" data-bs-target="#workModal">Подробнее</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-slide" data-work="3" aria-roledescription="slide" aria-label="Лаб. 5: Позиционирование и Flexbox">
+            <div class="work-visual" aria-hidden="true">
+              <span class="work-star work-star--a">✦</span><span class="work-star work-star--b">✧</span><span class="work-star work-star--c">✦</span>
+              <span class="work-num">05</span>
+              <span class="work-lab">Лабораторная работа</span>
+            </div>
+            <div class="work-body">
+              <h3>Позиционирование и Flexbox</h3>
+              <p>Страница «Advanced Positioning Task»: static, relative, absolute и fixed блоки, наложение через z-index, блоки внутри контейнера и закреплённые в углах экрана.</p>
+              <ul class="work-tags"><li>position</li><li>z-index</li><li>Flexbox</li></ul>
+              <p class="work-note">Дополнительное задание – секция «Мои достижения» на этом сайте.</p>
+              <div class="work-actions">
+                <a class="btn" href="https://anna200703yab-cloud.github.io/WD-4/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+                <a class="btn" href="#achievements-title">Мои достижения ↓</a>
+                <button class="btn work-more" type="button" data-bs-toggle="modal" data-bs-target="#workModal">Подробнее</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-slide" data-work="4" aria-roledescription="slide" aria-label="Лаб. 6: Верстка Grid">
+            <div class="work-visual" aria-hidden="true">
+              <span class="work-star work-star--a">✦</span><span class="work-star work-star--b">✧</span><span class="work-star work-star--c">✦</span>
+              <span class="work-num">06</span>
+              <span class="work-lab">Лабораторная работа</span>
+            </div>
+            <div class="work-body">
+              <h3>Верстка Grid</h3>
+              <p>Сложная сетка CSS Grid по образцу: именованные области, блоки «Заголовок», «Боковая панель», «Контент», «Футер», широкие блоки и блок во всю ширину.</p>
+              <ul class="work-tags"><li>CSS Grid</li><li>grid-template-areas</li></ul>
+              <p class="work-note">Дополнительное задание – секция «Технологии» на этом сайте.</p>
+              <div class="work-actions">
+                <a class="btn" href="https://anna200703yab-cloud.github.io/WD-5/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+                <a class="btn" href="#skills-title">Технологии ↓</a>
+                <button class="btn work-more" type="button" data-bs-toggle="modal" data-bs-target="#workModal">Подробнее</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-slide" data-work="5" aria-roledescription="slide" aria-label="Лаб. 7: Простые скрипты">
+            <div class="work-visual" aria-hidden="true">
+              <span class="work-star work-star--a">✦</span><span class="work-star work-star--b">✧</span><span class="work-star work-star--c">✦</span>
+              <span class="work-num">07</span>
+              <span class="work-lab">Лабораторная работа</span>
+            </div>
+            <div class="work-body">
+              <h3>Простые скрипты</h3>
+              <p>Функции для работы с числами, строками, булевыми значениями, объектами и массивами, а также forEach и map. Задания выполнены в DevTools, в консоли браузера, поэтому отдельной страницы нет.</p>
+              <ul class="work-tags"><li>JavaScript</li><li>Функции</li><li>Массивы</li><li>forEach / map</li></ul>
+              <div class="work-actions">
+                <span class="work-badge" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Консоль браузера открывается клавишей F12">⌨ Выполнено в DevTools</span>
+                <button class="btn work-more" type="button" data-bs-toggle="modal" data-bs-target="#workModal">Подробнее</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-slide" data-work="6" aria-roledescription="slide" aria-label="Лаб. 8: DOM">
+            <div class="work-visual" aria-hidden="true">
+              <span class="work-star work-star--a">✦</span><span class="work-star work-star--b">✧</span><span class="work-star work-star--c">✦</span>
+              <span class="work-num">08</span>
+              <span class="work-lab">Лабораторная работа</span>
+            </div>
+            <div class="work-body">
+              <h3>DOM</h3>
+              <p>Список задач (To-Do List), который строится динамически через методы DOM: добавление задач, удаление, отметка о выполнении и фильтры «Все», «Выполненные», «Невыполненные».</p>
+              <ul class="work-tags"><li>JavaScript</li><li>DOM</li><li>События</li></ul>
+              <div class="work-actions">
+                <a class="btn" href="https://anna200703yab-cloud.github.io/WD-6/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+                <button class="btn work-more" type="button" data-bs-toggle="modal" data-bs-target="#workModal">Подробнее</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-slide" data-work="7" aria-roledescription="slide" aria-label="Лаб. 9: Асинхронность в JS">
+            <div class="work-visual" aria-hidden="true">
+              <span class="work-star work-star--a">✦</span><span class="work-star work-star--b">✧</span><span class="work-star work-star--c">✦</span>
+              <span class="work-num">09</span>
+              <span class="work-lab">Лабораторная работа</span>
+            </div>
+            <div class="work-body">
+              <h3>Асинхронность в JS</h3>
+              <p>Асинхронные функции с await, запросы через fetch к публичному API и к курсам валют. Задания выполнены в DevTools, в консоли браузера, поэтому отдельной страницы нет.</p>
+              <ul class="work-tags"><li>async / await</li><li>Promise</li><li>fetch</li></ul>
+              <p class="work-note">Дополнительное задание – форма обратной связи на этом сайте.</p>
+              <div class="work-actions">
+                <a class="btn" href="#feedback-title">Обратная связь ↓</a>
+                <span class="work-badge" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Консоль браузера открывается клавишей F12">⌨ Выполнено в DevTools</span>
+                <button class="btn work-more" type="button" data-bs-toggle="modal" data-bs-target="#workModal">Подробнее</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-slide" data-work="8" aria-roledescription="slide" aria-label="Лаб. 10: Работа с jQuery">
+            <div class="work-visual" aria-hidden="true">
+              <span class="work-star work-star--a">✦</span><span class="work-star work-star--b">✧</span><span class="work-star work-star--c">✦</span>
+              <span class="work-num">10</span>
+              <span class="work-lab">Лабораторная работа</span>
+            </div>
+            <div class="work-body">
+              <h3>Работа с jQuery</h3>
+              <p>Подключение jQuery: список дел с кнопкой (смена заголовка, раскраска чётных и нечётных пунктов, добавление пункта) и форма входа с проверкой поля «Имя» при потере фокуса и приветствием без перезагрузки страницы.</p>
+              <ul class="work-tags"><li>jQuery</li><li>Селекторы</li><li>События</li><li>Формы</li></ul>
+              <p class="work-note">На этом сайте jQuery подсвечивает пункт меню при прокрутке.</p>
+              <div class="work-actions">
+                <a class="btn" href="https://anna200703yab-cloud.github.io/WD-7/" target="_blank" rel="noopener">Задание 1 ↗</a>
+                <a class="btn" href="https://anna200703yab-cloud.github.io/WD-7/index1" target="_blank" rel="noopener">Задание 2 ↗</a>
+                <button class="btn work-more" type="button" data-bs-toggle="modal" data-bs-target="#workModal">Подробнее</button>
+              </div>
+            </div>
+          </article>
+
+            </div>
+          </div>
+
+          <div class="works-controls">
+            <button class="works-arrow works-prev" type="button" aria-label="Предыдущая работа">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="works-dots"></div>
+            <button class="works-arrow works-next" type="button" aria-label="Следующая работа">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+          <p class="works-count" aria-live="polite">1 / 9</p>
+
+        </div>
+      </div>
+    </section>
+
     <!-- Секция 4: Обратная связь -->
     <section class="feedback" id="feedback">
   <div class="section-edge" aria-hidden="true"></div>
@@ -677,6 +892,54 @@
     </section>
   </main>
 
+  <!-- Bootstrap: модальное окно «Подробнее» (вкладки + аккордеон) и уведомление -->
+  <div class="modal fade work-modal" id="workModal" tabindex="-1" aria-labelledby="workModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="work-modal-head">
+            <span class="work-modal-lab" id="workModalLab"></span>
+            <h2 class="modal-title" id="workModalTitle"></h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="nav nav-pills work-tabs" role="tablist">
+            <li class="nav-item" role="presentation"><button class="nav-link active" id="workTabTask" data-bs-toggle="pill" data-bs-target="#workPaneTask" type="button" role="tab" aria-controls="workPaneTask" aria-selected="true">Задание</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="workTabResult" data-bs-toggle="pill" data-bs-target="#workPaneResult" type="button" role="tab" aria-controls="workPaneResult" aria-selected="false">Результат</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="workTabLinks" data-bs-toggle="pill" data-bs-target="#workPaneLinks" type="button" role="tab" aria-controls="workPaneLinks" aria-selected="false">Ссылки</button></li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="workPaneTask" role="tabpanel" aria-labelledby="workTabTask" tabindex="0">
+              <div class="accordion" id="workAccordion"></div>
+            </div>
+            <div class="tab-pane fade" id="workPaneResult" role="tabpanel" aria-labelledby="workTabResult" tabindex="0">
+              <p class="work-result-text" id="workResultText"></p>
+              <ul class="work-tags" id="workResultTags"></ul>
+            </div>
+            <div class="tab-pane fade" id="workPaneLinks" role="tabpanel" aria-labelledby="workTabLinks" tabindex="0">
+              <ul class="work-links" id="workLinks"></ul>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn work-close" data-bs-dismiss="modal">Закрыть</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container work-toasts">
+    <div id="workToast" class="toast work-toast" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="2600">
+      <div class="work-toast-row">
+        <span class="work-toast-icon" aria-hidden="true">✦</span>
+        <div class="toast-body" id="workToastText">Ссылка скопирована</div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Закрыть"></button>
+      </div>
+    </div>
+  </div>
+
+
 <!-- Футер / Контакты -->
 <footer class="footer" id="contacts">
   <div class="footer-decor" aria-hidden="true">
@@ -728,6 +991,7 @@
           <li><a href="#home">Главная</a></li>
           <li><a href="#achievements-title">Обо мне</a></li>
           <li><a href="#skills-title">Технологии</a></li>
+          <li><a href="#works-title">Работы</a></li>
           <li><a href="#feedback">Написать мне</a></li>
         </ul>
       </nav>
@@ -1270,6 +1534,9 @@ navLinks.querySelectorAll("a").forEach(function (link) {
   </script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="scrollspy.js" defer></script>
+  <script type="application/json" id="worksTasks">[{"main": ["Создать HTML-страницу с заданным текстом «Обязанности по дому каждого кота»", "Использовать все указанные теги и оформить текст заголовками, списками и выделением", "Добавить картинки"], "extra": null}, {"main": ["Создать таблицу сравнения Lamborghini, Voyah и Jaguar по десяти характеристикам", "Использовать table, thead, tbody, tfoot, caption, th, td, details, summary и mark"], "extra": ["Индивидуальное задание: структурированная и семантически правильная страница с таблицами и списками"]}, {"main": ["Создать CSS-файл и раскрасить элементы страницы по названиям цветов в тексте", "Использовать универсальные, тег-, класс- и id-селекторы, атрибутные, псевдоклассы и псевдоэлементы, селекторы потомков и соседей", "Стили прямо в тегах использовать нельзя"], "extra": null}, {"main": ["Потренироваться во Flexbox Froggy", "Создать страницу по образцу: static, relative, absolute и fixed блоки, наложение через z-index"], "extra": ["Секция 2 сайта-визитки «Мои достижения»: блоки с заголовком, описанием и иконкой", "Опубликовать страницу на GitHub Pages"]}, {"main": ["Потренироваться в Grid Garden", "Создать по образцу страницу со сложной сеткой на flexbox или grid"], "extra": ["Секция 3 сайта-визитки «Технологии, которыми я владею»"]}, {"main": ["Выполнить задачи своего варианта: с числами, строками, булевыми значениями, объектами и массивами", "Решить задачи на forEach и map"], "extra": ["Задачи не своего варианта можно выполнять для повышения оценки"]}, {"main": ["Создать список задач (To-Do List)", "Добавлять, удалять и отмечать задачи как выполненные", "Формировать список динамически методами DOM"], "extra": ["Идеи для доработки: сохранение списка в localStorage и фильтр задач"]}, {"main": ["Написать три асинхронные функции, имитирующие загрузку данных, и запустить их по очереди через await", "Получить через fetch данные с публичного API (JSONPlaceholder) и вывести заголовки постов в консоль", "Получить через fetch текущий курс валют"], "extra": ["Форма обратной связи на странице и отправка отзывов в сервис"]}, {"main": ["Задание 1: список дел и кнопка. По клику сменить заголовок, покрасить чётные и нечётные пункты и добавить пункт «Изучить jQuery»", "Задание 2: форма «Имя», «Пароль», «Отправить». Красная рамка у пустого имени при потере фокуса и приветствие «Привет, [Имя]!» без перезагрузки"], "extra": ["Использовать элементы jQuery на своей странице"]}]</script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="works.js" defer></script>
   <script src="fox.js" defer></script>
 
 </body>
